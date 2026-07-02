@@ -5,7 +5,7 @@ on :
 
 jobs:
     sonarqube-scan:
-        runs-on: self-hosted
+        runs-on: ubuntu-latest
         steps:
           - name : clone git code
             uses: actions/checkout@v7
