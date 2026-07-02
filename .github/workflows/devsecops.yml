@@ -22,3 +22,13 @@ jobs :
     sonarqube-scan:
         uses: ./.github/workflows/sonaeqube-scan.yml
         secrets: inherit
+
+    front-back-test:
+        uses: ./.github/workflows/front-back-test.yml
+        secrets: inherit
+        
+
+    docker-push:
+        needs: [code-quality, secrate-scan, dependency-scan, dockerfile-scan, sonarqube-scan, front-back-test]
+        uses: ./.github/workflows/docker-push.yml
+        secrets: inherit
