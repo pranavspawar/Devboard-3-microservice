@@ -1,0 +1,24 @@
+name: dast-testing
+
+on :
+    workflow_call:
+
+jobs:
+    dast-testing:
+        runs-on: ubuntu-latest
+        steps:
+             - name: clone git code
+               uses: actions/checkout@v7
+
+             - name: Wait for services to be healthy
+               run: |
+                    timeout 60s sh -c 'until curl -s http://localhost:8085 > /dev/null; do sleep 2; done'
+
+             - name: OWASP ZAP Full Scan
+               uses: zaproxy/action-full-scan@v0.12.0
+               with:
+                 token: ${{ secrets.GITHUB_TOKEN }}
+                 target: 'http://localhost:8085'
+                 rules_file_name: '.zap/rules.tsv'
+                 fail_action: true 
+                 allow_issue_writing: false
