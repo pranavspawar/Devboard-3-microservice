@@ -32,3 +32,8 @@ jobs :
         needs: [code-quality, secrate-scan, dependency-scan, dockerfile-scan, sonarqube-scan, front-back-test]
         uses: ./.github/workflows/docker-push.yml
         secrets: inherit
+
+    docker-deploy:
+        needs: [docker-push]
+        uses: ./.github/workflows/deploye-code.yml
+        secrets: inherit
