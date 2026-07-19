@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: devboard-fronted-service
+  namespace : devboard
+spec:
+  selector:
+    app : devboard-fronted 
+  ports:
+    - protocol: TCP
+      port: 8090
+      targetPort: 4173
+      nodePort : 30080
+  type: NodePort  
